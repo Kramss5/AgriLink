@@ -1,16 +1,16 @@
-AgriLink v2: product photos and harvest dates
+AgriLink feature setup
 
 One-time database update for an existing installation:
 1. Open phpMyAdmin and select agrilink_db.
-2. Click Import and choose upgrade_harvest_photos.sql from this folder.
+2. Click Import and choose update_features.sql from this folder.
 3. Click Go and wait for the success message.
 4. Restart or refresh the PHP development server.
 
 Farmers add a photo and harvest date when creating a new listing. To add them
 to older listings, choose Change price or stock, enter the harvest date, and
-upload a photo. Accepted image formats are JPG, PNG, and WebP (up to 5 MB).
+upload a photo. Accepted image formats are JPG, PNG, and WebP (up to 2 MB).
 Photos are saved under assets/img/products and shown on the farmer listings,
 marketplace, product detail, and home page.
 
-For a new, empty database, database.sql now includes the two fields. Do not
-run the upgrade SQL more than once on the same database.
+For a new, empty database, database.sql contains the full updated schema.
+update_features.sql is safe to rerun, but keep a backup before database work.

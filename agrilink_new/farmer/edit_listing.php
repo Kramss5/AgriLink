@@ -15,6 +15,10 @@ if (!$listing) {
     http_response_code(404);
     exit('Listing not found.');
 }
+if ($listing['listing_status'] === 'Removed') {
+    set_message('warning', 'This listing was removed and cannot be edited. Add a new listing if you want to sell it again.');
+    redirect('/agrilink_new/farmer/listings.php');
+}
 
 $categories = $pdo->query('SELECT category_id,category_name FROM categories ORDER BY category_name')->fetchAll();
 $errors = [];
@@ -76,7 +80,7 @@ require __DIR__ . '/../includes/header.php';
 <div class="mb-4"><label class="form-label" for="available_qty">Kilograms you have now</label><input class="form-control form-control-lg" type="number" step="0.01" min="0" inputmode="decimal" id="available_qty" name="available_qty" required value="<?= e((string)$listing['available_qty']) ?>"><div class="form-hint">Type 0 if you ran out. It will show as Sold Out.</div></div>
 <div class="mb-4"><label class="form-label" for="harvest_date">When was it harvested?</label><input class="form-control form-control-lg" type="date" id="harvest_date" name="harvest_date" max="<?= e(date('Y-m-d')) ?>" required value="<?= e((string)($listing['harvest_date'] ?? '')) ?>"></div>
 <?php if ($currentImage): ?><div class="mb-3"><span class="form-label d-block">Current photo</span><img src="<?= e($currentImage) ?>" alt="<?= e($listing['produce_name']) ?>" style="width:180px;height:130px;object-fit:cover;border-radius:.75rem"></div><?php endif; ?>
-<div class="mb-4"><label class="form-label" for="product_photo"><?= $currentImage ? 'Replace product photo (optional)' : 'Add a product photo' ?></label><input class="form-control form-control-lg" type="file" id="product_photo" name="product_photo" accept="image/jpeg,image/png,image/webp" <?= $currentImage ? '' : 'required' ?>><div class="form-hint">JPG, PNG, or WebP; maximum 5 MB. Leave empty to keep the current photo.</div></div>
+<div class="mb-4"><label class="form-label" for="product_photo"><?= $currentImage ? 'Replace product photo (optional)' : 'Add a product photo' ?></label><input class="form-control form-control-lg" type="file" id="product_photo" name="product_photo" accept="image/jpeg,image/png,image/webp" <?= $currentImage ? '' : 'required' ?>><div class="form-hint">JPG, PNG, or WebP; maximum 2 MB. Leave empty to keep the current photo.</div></div>
 <div class="d-grid gap-2 d-sm-flex"><button class="btn btn-success btn-lg px-5" type="submit"><i class="bi bi-check-lg"></i> Save changes</button><a class="btn btn-outline-secondary btn-lg" href="/agrilink_new/farmer/listings.php">Cancel</a></div>
 </form></div></div></div>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

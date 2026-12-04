@@ -8,16 +8,24 @@ $aliases = [
     '/agrilink_new/farmer/edit_listing.php' => '/agrilink_new/farmer/listings.php',
     '/agrilink_new/farmer/delete_listing.php' => '/agrilink_new/farmer/listings.php',
     '/agrilink_new/buyer/place_order.php' => '/agrilink_new/buyer/catalog.php',
+    '/agrilink_new/buyer/farm.php' => '/agrilink_new/buyer/catalog.php',
 ];
 $activePath = $aliases[$script] ?? $script;
 $navItems = nav_items($role);
 $userName = (string)($_SESSION['actor_name'] ?? '');
 $pendingCount = 0;
+$unreadCount = 0;
 if ($role === 'farmer') {
     require_once __DIR__ . '/../config/db.php';
     $pc = $pdo->prepare("SELECT COUNT(*) FROM orders WHERE farmer_id=? AND order_status='Pending'");
     $pc->execute([(int)$_SESSION['actor_id']]);
     $pendingCount = (int)$pc->fetchColumn();
+}
+if (in_array($role, ['farmer', 'buyer', 'admin'], true)) {
+    require_once __DIR__ . '/../config/db.php';
+    $nc = $pdo->prepare('SELECT COUNT(*) FROM notifications WHERE recipient_role=? AND recipient_id=? AND is_read=0');
+    $nc->execute([$role, (int)$_SESSION['actor_id']]);
+    $unreadCount = (int)$nc->fetchColumn();
 }
 $flashHtml = '';
 if ($flash) {
@@ -46,6 +54,7 @@ $favicon = asset_url('favicon.png') ?? asset_url('logo.png');
                 <a class="side-link <?= $activePath === $href ? 'active' : '' ?>" href="<?= e($href) ?>">
                     <i class="bi <?= e($icon) ?>"></i><span><?= e($label) ?></span>
                     <?php if ($role === 'farmer' && $key === 'orders' && $pendingCount > 0): ?><b class="nav-badge" title="New orders"><?= $pendingCount ?></b><?php endif; ?>
+                    <?php if ($key === 'notifications' && $unreadCount > 0): ?><b class="nav-badge" title="Unread notifications"><?= $unreadCount ?></b><?php endif; ?>
                 </a>
             <?php endforeach; ?>
         </nav>
@@ -76,7 +85,7 @@ $favicon = asset_url('favicon.png') ?? asset_url('logo.png');
                     <a class="nav-link <?= $script === '/agrilink_new/index.php' || $script === '/agrilink_new/' ? 'active' : '' ?>" href="/agrilink_new/">Home</a>
                 <?php endif; ?>
                 <?php foreach ($navItems as [$href, $label, $icon, $key]): ?>
-                    <a class="nav-link <?= $activePath === $href ? 'active' : '' ?>" href="<?= e($href) ?>"><?= e($label) ?></a>
+                    <a class="nav-link <?= $activePath === $href ? 'active' : '' ?>" href="<?= e($href) ?>"><?= e($label) ?><?php if ($key === 'notifications' && $unreadCount > 0): ?> <span class="badge rounded-pill text-bg-danger"><?= $unreadCount ?></span><?php endif; ?></a>
                 <?php endforeach; ?>
             </div>
             <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
@@ -94,3 +103,4 @@ $favicon = asset_url('favicon.png') ?? asset_url('logo.png');
 <main class="container py-4 py-lg-5">
     <?= $flashHtml ?>
 <?php endif; ?>
+

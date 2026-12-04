@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Farmer with a pitchfork">
+  <g fill="#14532d" stroke="#14532d" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M23 15 26 6c1.2-3.2 3.1-4.5 6-4.5S36.8 2.8 38 6l3 9 10 3.2c2 .7 3 1.8 3 3.1 0 1.6-1.4 2.6-3.6 2.6H13.6c-2.2 0-3.6-1-3.6-2.6 0-1.3 1-2.4 3-3.1z"/>
+    <path d="M24 26h16v3a8 8 0 0 1-16 0z"/>
+    <path d="M25 34c-6 .9-10.1 3.1-13 6.7V56h10l3-12 1.5 12h11l1.5-12 3 12h10V40.7c-2.9-3.6-7-5.8-13-6.7l-3 4H28z"/>
+    <path d="M26 36v8m12-8v8" fill="none" stroke="#fff" stroke-width="2.2"/>
+    <circle cx="27" cy="48" r="1.4" fill="#fff" stroke="none"/>
+    <circle cx="37" cy="48" r="1.4" fill="#fff" stroke="none"/>
+    <path d="M6 26v6a5 5 0 0 0 10 0v-6m-7 0v6m4-6v7m-9-7v6m14-6v6M11 37v21" fill="none" stroke-width="2.6"/>
+  </g>
+</svg>

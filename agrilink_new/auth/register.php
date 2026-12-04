@@ -44,6 +44,7 @@ $roleView = in_array($role, ['farmer','buyer'], true) ? $role : 'buyer';
 $layout = 'auth'; $authWide = true; $pageTitle = 'Create account'; require __DIR__ . '/../includes/header.php';
 ?>
 <div class="auth-card">
+    <div class="d-flex justify-content-start mb-2"><a class="btn btn-outline-success btn-sm" href="/agrilink_new/"><i class="bi bi-arrow-left" aria-hidden="true"></i> Home</a></div>
 <div class="auth-logo"><?= brand_html() ?></div>
 <div class="auth-tabs"><a href="/agrilink_new/auth/login.php">Log in</a><a class="active" href="/agrilink_new/auth/register.php">Register</a></div>
 <h1 class="h3 text-center">Create your account</h1><p class="text-center text-secondary mb-4">It only takes a minute.</p>
@@ -51,7 +52,7 @@ $layout = 'auth'; $authWide = true; $pageTitle = 'Create account'; require __DIR
 <form method="post" novalidate><?= csrf_field() ?>
 <div class="form-label">What do you want to do?</div>
 <div class="role-tiles mb-4">
-  <div><input type="radio" name="role" id="r_farmer" value="farmer" <?= $roleView==='farmer'?'checked':'' ?>><label for="r_farmer"><i class="bi bi-flower1"></i><strong>I am a Farmer</strong><span>I want to sell my produce</span></label></div>
+  <div><input type="radio" name="role" id="r_farmer" value="farmer" <?= $roleView==='farmer'?'checked':'' ?>><label for="r_farmer"><img class="farmer-role-icon" src="/agrilink_new/assets/img/farmer-icon.svg" alt=""><strong>I am a Farmer</strong><span>I want to sell my produce</span></label></div>
   <div><input type="radio" name="role" id="r_buyer" value="buyer" <?= $roleView==='buyer'?'checked':'' ?>><label for="r_buyer"><i class="bi bi-basket2"></i><strong>I am a Buyer</strong><span>I want to buy fresh produce</span></label></div>
 </div>
 <div class="row g-3">
@@ -76,3 +77,8 @@ roles.forEach(x=>x.addEventListener('change',toggleFields));toggleFields();
 document.getElementById('showpw').addEventListener('change',function(){document.getElementById('password').type=this.checked?'text':'password'});
 </script>
 <?php require __DIR__ . '/../includes/footer.php'; ?>
+
+
+
+
+

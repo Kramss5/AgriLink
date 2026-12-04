@@ -4,7 +4,7 @@ require_once __DIR__ . '/config/db.php';
 if (current_role()) {
     redirect(dashboard_for(current_role()));
 }
-$featured = $pdo->query('SELECT l.*,c.category_name,f.farm_name FROM produce_listings l JOIN categories c ON c.category_id=l.category_id JOIN farmers f ON f.farmer_id=l.farmer_id WHERE l.listing_status="Available" AND l.available_qty>0 ORDER BY l.listing_id DESC LIMIT 4')->fetchAll();
+$featured = $pdo->query('SELECT l.*,c.category_name,f.farm_name,f.farmer_id FROM produce_listings l JOIN categories c ON c.category_id=l.category_id JOIN farmers f ON f.farmer_id=l.farmer_id WHERE l.listing_status="Available" AND l.available_qty>0 AND f.account_status="Active" ORDER BY l.listing_id DESC LIMIT 4')->fetchAll();
 $heroImg = asset_url('hero.jpg');
 $pageTitle = 'Fresh from local farms';
 require __DIR__ . '/includes/header.php';
@@ -14,7 +14,7 @@ require __DIR__ . '/includes/header.php';
         <h1>Farm Fresh.<br>Direct to You.</h1>
         <p>Support local farmers and get fresh produce at fair prices.</p>
         <div class="d-flex flex-wrap gap-2">
-            <a class="btn btn-success btn-lg" href="/agrilink_new/auth/register.php?role=farmer"><i class="bi bi-flower1"></i> I am a Farmer</a>
+            <a class="btn btn-success btn-lg" href="/agrilink_new/auth/register.php?role=farmer"><img class="farmer-cta-icon" src="/agrilink_new/assets/img/farmer-icon.svg" alt=""> I am a Farmer</a>
             <a class="btn btn-light btn-lg" href="/agrilink_new/auth/register.php?role=buyer"><i class="bi bi-basket2"></i> I am a Buyer</a>
         </div>
         <p class="mt-3 mb-0 small">Already have an account? <a class="text-white fw-semibold" href="/agrilink_new/auth/login.php">Log in</a></p>
@@ -33,7 +33,7 @@ require __DIR__ . '/includes/header.php';
         <article class="product-card">
             <?= product_thumb($item['produce_name'], $item['category_name'], '', $item['image_path'] ?? null) ?>
             <h3><?= e($item['produce_name']) ?></h3>
-            <div class="product-meta mb-1"><?= e($item['farm_name']) ?></div>
+            <div class="product-meta mb-1"><a href="/agrilink_new/buyer/farm.php?id=<?= (int)$item['farmer_id'] ?>"><?= e($item['farm_name']) ?></a></div>
             <div class="product-meta mb-1">Harvested: <?= !empty($item['harvest_date']) ? e(date('M j, Y', strtotime($item['harvest_date']))) : 'Date not provided' ?></div>
             <div class="price mb-2">₱<?= number_format((float)$item['unit_price'], 2) ?><span>/kg</span></div>
             <a class="btn btn-sm btn-success" href="/agrilink_new/auth/login.php">Order now</a>
@@ -42,3 +42,7 @@ require __DIR__ . '/includes/header.php';
     <?php endforeach; ?>
 </div>
 <?php require __DIR__ . '/includes/footer.php'; ?>
+
+
+
+
